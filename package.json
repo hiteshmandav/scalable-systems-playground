@@ -2,5 +2,33 @@
   "name": "scalable-systems-playground",
   "private": true,
   "version": "1.0.0",
-  "packageManager": "pnpm@10"
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write . && uv run --project apps/api ruff format apps/api",
+    "format:check": "prettier --check . && uv run --project apps/api ruff format --check apps/api",
+    "lint": "pnpm --filter web lint && uv run --project apps/api ruff check apps/api",
+    "typecheck": "pnpm --filter web typecheck",
+    "python:check": "cd apps/api && uv run python manage.py check",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm python:check"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,css,md,yml,yaml}": [
+      "prettier --write"
+    ],
+    "*.py": [
+      "uv run --project apps/api ruff check --fix",
+      "uv run --project apps/api ruff format"
+    ]
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
 }

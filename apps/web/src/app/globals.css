@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================
+   1. THEME TOKENS — DEFAULT NOTEBOOK THEME
+========================================= */
+
+/* =========================================
+   1. LIGHT THEME — FIELD NOTEBOOK
+========================================= */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core */
+  --background: #eae5d8;
+  --foreground: #29352f;
+
+  /* Surfaces */
+  --surface: #f8f5ec;
+  --surface-elevated: #fffef8;
+
+  /* Typography */
+  --text-secondary: #68756c;
+
+  /* Brand */
+  --accent: #b85d3b;
+  --accent-hover: #91452f;
+  --accent-signal: #718c79;
+
+  /* Structure */
+  --border: #d2cbbb;
+
+  /* Notebook */
+  --notebook-binding: var(--background);
+  --notebook-binding-hole: var(--accent-signal);
+  --notebook-binding-border: var(--border);
+
+  /* Effects */
+  --paper-texture: rgba(41, 53, 47, 0.09);
+  --notebook-shadow: rgba(41, 53, 47, 0.05);
 }
+
+/* =========================================
+   2. DARK THEME — MIDNIGHT LABORATORY
+========================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core */
+  --background: #191e1c;
+  --foreground: #eee9dc;
+
+  /* Surfaces */
+  --surface: #242c28;
+  --surface-elevated: #303a34;
+
+  /* Typography */
+  --text-secondary: #b0b8aa;
+
+  /* Brand */
+  --accent: #df8963;
+  --accent-hover: #f0a17a;
+  --accent-signal: #a4b797;
+
+  /* Structure */
+  --border: #465148;
+
+  /* Notebook */
+  --notebook-binding: #303a34;
+  --notebook-binding-hole: #151a18;
+  --notebook-binding-border: var(--border);
+
+  /* Effects */
+  --paper-texture: rgba(238, 233, 220, 0.075);
+  --notebook-shadow: rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   2. TAILWIND THEME MAPPING
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-text-secondary: var(--text-secondary);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-signal: var(--accent-signal);
+
+  --color-border: var(--border);
+
+  --font-sans: var(--font-montserrat);
+  --font-mono: var(--font-bitcount);
+  --font-hand: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   3. BASE DOCUMENT STYLES
+========================================= */
+
+html {
+  min-height: 100%;
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
+  background: var(--background);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* =========================================
+   4. NOTEBOOK SHELL
+========================================= */
+
+.notebook-shell {
+  position: relative;
+  width: min(100%, 1600px);
+  min-height: 100vh;
+  margin-inline: auto;
+
+  background-color: var(--background);
+
+  background-image: radial-gradient(
+    circle,
+    var(--paper-texture) 0.7px,
+    transparent 0.8px
+  );
+
+  background-size: 20px 20px;
+}
+
+/* =========================================
+   5. NOTEBOOK BINDING
+========================================= */
+
+.notebook-binding {
+  position: absolute;
+  z-index: 60;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+
+  background-color: var(--notebook-binding);
+
+  background-image: radial-gradient(
+    circle at center,
+    var(--notebook-binding-hole) 0 3px,
+    transparent 3.5px
+  );
+
+  background-size: 100% 34px;
+  background-position: center 17px;
+
+  border-right: 1px solid var(--notebook-binding-border);
+
+  box-shadow: inset -5px 0 8px var(--notebook-shadow);
+
+  pointer-events: none;
+}
+
+.notebook-content {
+  min-height: 100vh;
+  margin-left: 28px;
+}
+
+/* =========================================
+   6. RESPONSIVE NOTEBOOK
+========================================= */
+
+@media (max-width: 640px) {
+  .notebook-binding {
+    width: 14px;
+    background-size: 100% 30px;
+    background-position: center 15px;
+    background-image: radial-gradient(
+      circle at center,
+      var(--notebook-binding-hole) 0 2px,
+      transparent 2.5px
+    );
+  }
+
+  .notebook-content {
+    margin-left: 14px;
+  }
 }
