@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Web project guides
+
+Read the guide that matches the change. Read both when a task spans both topics.
+
+- CSS, theme tokens, branding, notebook layout, or motion: [Notebook styling](../../docs/conventions/notebook-styling.md).
+- React components, Next.js routes, experiment UI, user-facing copy, or metadata: [React, Next.js, and localization](../../docs/conventions/web-components.md).

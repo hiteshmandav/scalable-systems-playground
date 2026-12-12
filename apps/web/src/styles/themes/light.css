@@ -1,0 +1,39 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core */
+  --background: #eae5d8;
+  --foreground: #29352f;
+
+  /* Surfaces */
+  --surface: #f8f5ec;
+  --surface-elevated: #fffef8;
+
+  /* Typography */
+  --text-secondary: #68756c;
+
+  /* Brand */
+  --accent: #b85d3b;
+  --accent-ink: #8b4129;
+  --on-accent: #fffef8;
+  --accent-signal: #718c79;
+
+  /* Structure */
+  --border: #d2cbbb;
+
+  /* Notebook */
+  --notebook-binding: var(--background);
+  --notebook-binding-hole: var(--accent-signal);
+  --notebook-binding-border: var(--border);
+
+  /* Effects */
+  --paper-texture: rgba(41, 53, 47, 0.09);
+  --notebook-shadow: rgba(41, 53, 47, 0.05);
+
+  --diagram-surface: #303a34;
+  --diagram-grid: rgba(238, 233, 220, 0.12);
+  --diagram-ink: #eee9dc;
+  --diagram-muted: #bfc8bc;
+  --diagram-border: #657068;
+}

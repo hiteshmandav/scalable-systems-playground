@@ -1,0 +1,29 @@
+.index {
+  display: grid;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 64rem) {
+  .index:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.insert {
+  position: relative;
+  padding: clamp(1rem, 3.5vw, 2rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-signal);
+  background:
+    linear-gradient(to right, var(--paper-texture) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-texture) 1px, transparent 1px),
+    var(--surface-elevated);
+  background-size: 1rem 1rem;
+  box-shadow: 0.25rem 0.35rem 0 var(--notebook-shadow);
+}
+
+.entry {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+}

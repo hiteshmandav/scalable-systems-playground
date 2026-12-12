@@ -1,97 +1,64 @@
+import { l10n } from "@/l10n";
+import Image from "next/image";
 import Link from "next/link";
 
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
-const navigationLinks = [
-  {
-    label: "01 / Explore",
-    href: "/",
-  },
-  {
-    label: "02 / Experiments",
-    href: "/playground",
-  },
-  {
-    label: "03 / Architecture",
-    href: "/architecture",
-  },
-];
+import styles from "./notebook.module.css";
 
 export default function Header() {
   return (
-    <header className="border-border bg-background/95 sticky top-0 z-50 border-b backdrop-blur-sm">
-      <div className="w-full px-5">
+    <header className={styles.header}>
+      <div className="px-3 sm:px-5">
         {/* Editorial metadata */}
-        <div className="border-border flex items-center justify-between border-b py-2">
-          <span className="text-text-secondary font-mono text-[10px] tracking-wider">
-            INDEPENDENT ENGINEERING JOURNAL
+        <div className="border-border flex items-center justify-between gap-3 border-b py-2">
+          <span className="text-text-secondary font-sans text-[11px] tracking-wider">
+            {l10n.notebook.journal}
           </span>
 
-          <span className="text-text-secondary font-mono text-[10px] tracking-wider">
-            VOL. 01 — 2026
+          <span className="text-text-secondary font-sans text-[11px] tracking-wider whitespace-nowrap">
+            {l10n.notebook.volume}
           </span>
         </div>
 
         {/* Main masthead */}
-        <div className="flex min-h-20 items-center justify-between gap-4 py-3">
+        <div className="flex min-h-16 items-center justify-between gap-3 py-2 sm:min-h-20 sm:gap-4 sm:py-3">
           {/* Brand */}
           <Link
             href="/"
-            className="flex items-center gap-3"
-            aria-label="The Systems Notebook home"
+            className="flex min-w-0 items-center gap-2 sm:gap-3"
+            aria-label={l10n.site.homeLabel}
           >
-            <div className="bg-foreground flex h-11 w-11 items-center justify-center rounded-sm">
-              <span className="text-background font-serif text-3xl">S.</span>
-            </div>
+            <Image
+              src="/notebook-mark.svg"
+              alt=""
+              width={44}
+              height={44}
+              className="size-9 shrink-0 sm:size-11"
+            />
 
             <div>
-              <h1 className="text-sm font-bold tracking-tight sm:text-lg">
-                THE SYSTEMS NOTEBOOK
-              </h1>
+              <p className="text-sm font-bold tracking-tight uppercase sm:text-lg">
+                {l10n.site.name}
+              </p>
 
-              <p className="text-text-secondary font-mono text-[9px] tracking-widest sm:text-[10px]">
-                A LABORATORY FOR SYSTEM DESIGN
+              <p className="text-text-secondary font-sans text-[10px] tracking-widest sm:text-[11px]">
+                {l10n.notebook.subtitle}
               </p>
             </div>
           </Link>
 
-          {/* Handwritten annotation */}
-          <div className="hidden text-right md:block">
-            <p className="font-hand text-accent text-2xl">Think in systems.</p>
+          <div className="ml-auto hidden text-right md:block">
+            <p className="font-hand text-accent text-2xl">
+              {l10n.notebook.motto}
+            </p>
 
-            <p className="text-text-secondary font-mono text-[9px] tracking-wider">
-              BUILD · OBSERVE · UNDERSTAND
+            <p className="text-text-secondary font-sans text-[10px] tracking-wider">
+              {l10n.notebook.method}
             </p>
           </div>
-        </div>
-
-        {/* Navigation */}
-        <div className="border-border flex items-center justify-between gap-4 border-t py-3">
-          <nav
-            aria-label="Main navigation"
-            className="flex min-w-0 items-center gap-5 overflow-x-auto sm:gap-8"
-          >
-            {navigationLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-text-secondary hover:text-accent shrink-0 font-mono text-[10px] tracking-wider uppercase transition-colors sm:text-xs"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Theme and primary action */}
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="shrink-0">
             <ThemeToggle />
-
-            <Link
-              href="/playground"
-              className="bg-accent hover:bg-accent-hover px-3 py-2 text-xs font-semibold text-white transition-colors sm:px-5"
-            >
-              OPEN THE LAB ↗
-            </Link>
           </div>
         </div>
       </div>

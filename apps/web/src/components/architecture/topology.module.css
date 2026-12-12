@@ -1,0 +1,12 @@
+.diagram {
+  background: var(--diagram-surface);
+  color: var(--diagram-ink);
+}
+
+.caption {
+  border-bottom: 1px solid var(--diagram-border);
+}
+
+.captionDetail {
+  color: var(--diagram-muted);
+}

@@ -1,51 +1,51 @@
+import { l10n } from "@/l10n";
 import type { Metadata } from "next";
-import { Montserrat, Caveat, Bitcount_Grid_Double } from "next/font/google";
+import { Finger_Paint, Rubik_Lines, Ubuntu_Mono } from "next/font/google";
 
 import "./globals.css";
 
-import Header from "@/components/layout/Header";
+import NotebookFrame from "@/components/layout/NotebookFrame";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-});
-
-const bitcount = Bitcount_Grid_Double({
+const bodyFont = Ubuntu_Mono({
   weight: "400",
-  variable: "--font-bitcount",
+  variable: "--notebook-body-font",
+  subsets: ["latin"],
+});
+
+const handwritingFont = Finger_Paint({
+  weight: "400",
+  variable: "--notebook-hand-font",
+  subsets: ["latin"],
+});
+
+const displayFont = Rubik_Lines({
+  weight: "400",
+  variable: "--notebook-display-font",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "The Systems Notebook",
-    template: "%s | The Systems Notebook",
+    default: l10n.site.name,
+    template: l10n.site.titleTemplate,
   },
-  description:
-    "An interactive engineering laboratory to explore, build and understand scalable systems.",
+  description: l10n.site.description,
+  icons: {
+    icon: { url: "/notebook-mark.svg", type: "image/svg+xml", sizes: "any" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${montserrat.variable} ${caveat.variable} ${bitcount.variable} h-full antialiased`}
+      lang={l10n.locale}
+      suppressHydrationWarning
+      className={`${bodyFont.variable} ${handwritingFont.variable} ${displayFont.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body>
         <ThemeProvider>
-          <div className="notebook-shell">
-            <div className="notebook-binding" aria-hidden="true" />
-            <div className="notebook-content">
-              <Header />
-              {children}
-            </div>
-          </div>
+          <NotebookFrame>{children}</NotebookFrame>
         </ThemeProvider>
       </body>
     </html>

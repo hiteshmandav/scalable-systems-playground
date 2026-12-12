@@ -1,0 +1,28 @@
+.section {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.panel {
+  padding: clamp(0.7rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.bookmark {
+  display: inline-block;
+  padding: 0.3rem 1.2rem 0.3rem 0.65rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.5rem) 50%, 100% 100%, 0 100%);
+  letter-spacing: 0.06em;
+}
+
+.link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  border-bottom: 1px solid currentColor;
+  color: var(--accent-ink);
+  font-weight: 700;
+}

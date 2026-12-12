@@ -1,0 +1,8 @@
+.opening {
+  padding-block: clamp(1.5rem, 6vw, 5rem);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--paper-texture) 31px 32px
+  );
+}

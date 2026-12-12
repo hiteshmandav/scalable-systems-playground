@@ -1,0 +1,182 @@
+/* The masthead, binding, tabs and footer frame the scrolling sheet. */
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100dvh;
+  margin-inline: auto;
+  background: var(--background);
+}
+
+.header,
+.footer {
+  background: var(--background);
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+}
+
+.footer {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: clamp(0.65rem, 2.8vw, 2.75rem) minmax(0, 1fr) clamp(
+      2.95rem,
+      4.7vw,
+      3.7rem
+    );
+  grid-template-areas: "binding page tabs";
+  min-height: 0;
+}
+
+.binding {
+  grid-area: binding;
+  border-right: 1px solid var(--notebook-binding-border);
+  background-color: var(--notebook-binding);
+  background-image: radial-gradient(
+    circle at center,
+    var(--notebook-binding-hole) 0 clamp(1px, 0.24vw, 3px),
+    transparent clamp(2px, 0.31vw, 4px)
+  );
+  background-repeat: repeat-y;
+  background-size: 100% 2rem;
+  box-shadow: inset -4px 0 8px var(--notebook-shadow);
+}
+
+.tabs {
+  display: flex;
+  grid-area: tabs;
+  container: notebook-tabs / size;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 0.5rem 0.2rem 0.5rem 0;
+  border-left: 1px solid var(--border);
+  background: var(--background);
+}
+
+.tab {
+  display: inline-flex;
+  flex: 1 0 3.5rem;
+  min-height: 0;
+  max-height: clamp(6rem, 18vh, 10rem);
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--background);
+  color: var(--text-secondary);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.compactLabel {
+  display: none;
+}
+
+@container notebook-tabs (height < 21rem) {
+  .fullLabel {
+    display: none;
+  }
+
+  .compactLabel {
+    display: inline;
+    font-size: 0.75rem;
+  }
+}
+
+.tab:hover {
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.tab[aria-current] {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: inset -3px 0 var(--accent);
+  font-weight: 700;
+}
+
+.tabs .tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.page {
+  grid-area: page;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior-y: contain;
+  background: var(--surface);
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.sheet {
+  min-height: 100%;
+  padding: clamp(0.7rem, 4vw, 3.5rem);
+  background-color: var(--surface);
+  background-image: radial-gradient(
+    var(--paper-texture) 0.7px,
+    transparent 0.8px
+  );
+  background-size: 20px 20px;
+  transform-origin: left center;
+}
+
+.shell :focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+.shell .page:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: notebook-sheet-open 240ms ease-out;
+  }
+}
+
+@keyframes notebook-sheet-open {
+  from {
+    transform: perspective(1000px) rotateY(-5deg);
+  }
+
+  to {
+    transform: perspective(1000px) rotateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>The Systems Notebook</title>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#29352f"/>
+  <rect x="20" y="11" width="34" height="42" rx="4" fill="#f8f5ec"/>
+  <path d="M10 21h15m-15 11h15m-15 11h15" fill="none" stroke="#b85d3b" stroke-linecap="round" stroke-width="4"/>
+  <path d="M31 40h12V23" fill="none" stroke="#29352f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="31" cy="40" r="4.5" fill="#29352f"/>
+  <circle cx="43" cy="40" r="4.5" fill="#29352f"/>
+  <circle cx="43" cy="23" r="4.5" fill="#b85d3b"/>
+</svg>
