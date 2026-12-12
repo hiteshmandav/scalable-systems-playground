@@ -26,11 +26,51 @@
 }
 
 .footer nav {
+  padding: 0.25rem 0.65rem;
+}
+
+.footerLinks {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.5rem 1.25rem;
-  padding: 0.35rem 0.75rem;
+  gap: 0.15rem clamp(0.5rem, 2vw, 1.1rem);
+}
+
+.footerLink,
+.hireLink {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.footerLink:hover,
+.hireLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footerLogo {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  object-fit: contain;
+}
+
+:global([data-theme="dark"]) .footerLogo[data-monochrome="true"] {
+  filter: invert(1);
+}
+
+.hireLink {
+  padding-inline: 0.65rem;
+  border: 1px solid var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--surface);
 }
 
 .body {
@@ -126,6 +166,7 @@
 
 .page {
   grid-area: page;
+  position: relative;
   min-width: 0;
   min-height: 0;
   overflow: auto;

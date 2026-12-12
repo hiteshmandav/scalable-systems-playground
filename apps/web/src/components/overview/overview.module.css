@@ -1,8 +1,135 @@
+.overview {
+  max-width: 75rem;
+}
+
 .opening {
-  padding-block: clamp(1.5rem, 6vw, 5rem);
+  display: grid;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3.5rem);
+  padding: clamp(1rem, 3.5vw, 3rem);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 31px,
     var(--paper-texture) 31px 32px
   );
+}
+
+.intro {
+  --accent: var(--accent-ink);
+  min-width: 0;
+}
+
+.title {
+  margin-top: 1.1rem;
+  max-width: 18ch;
+  font-size: clamp(2rem, 4.1vw, 3.9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.description {
+  max-width: 45ch;
+  margin-block: 0.85rem 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.figure {
+  display: grid;
+  align-items: start;
+  min-width: 0;
+  border: 1px solid var(--diagram-border);
+  background: var(--diagram-surface);
+  color: var(--diagram-ink);
+}
+
+.figureHeading,
+.caption {
+  padding: 0.65rem clamp(0.7rem, 2vw, 1rem);
+}
+
+.figureHeading {
+  border-block-end: 1px solid var(--diagram-border);
+  font-weight: 700;
+}
+
+.caption {
+  border-block-start: 1px solid var(--diagram-border);
+  color: var(--diagram-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+}
+
+.connections,
+.glyphs {
+  fill: none;
+  stroke: var(--diagram-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.nodes {
+  fill: var(--diagram-surface);
+  stroke: var(--diagram-border);
+  stroke-width: 2;
+}
+
+.nodeLabels {
+  fill: var(--diagram-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.highlights {
+  padding-block: 1.4rem 0.2rem;
+}
+
+.entries {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding: clamp(0.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.entryIcon {
+  width: 1.65rem;
+  margin-top: 0.15rem;
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 1.6;
+}
+
+.entryDescription {
+  max-width: 48ch;
+  margin-block: 0.3rem 0.55rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (min-width: 42rem) {
+  .entries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 53rem) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }

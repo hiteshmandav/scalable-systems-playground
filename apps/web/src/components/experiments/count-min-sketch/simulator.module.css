@@ -1,0 +1,381 @@
+.panel,
+.quickInsert {
+  min-width: 0;
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.workbench {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gridArea,
+.tools {
+  min-width: 0;
+}
+
+.quickInsert {
+  scroll-margin-block-start: 0.75rem;
+}
+
+@media (max-width: 32rem) {
+  .quickInsert[data-active="true"] .singleForm {
+    display: none;
+  }
+}
+
+.tools {
+  display: grid;
+  gap: 0.5rem;
+  align-self: start;
+}
+
+@media (min-width: 54rem) {
+  .workbench {
+    grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.25fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .gridArea {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (min-width: 54rem) and (min-height: 42rem) {
+  .gridArea {
+    position: sticky;
+    inset-block-start: 0.75rem;
+  }
+}
+
+.disclosure {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.disclosure summary {
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.disclosure[open] {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.disclosure[open] summary {
+  margin-inline: -0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dimensionActions,
+.quickActions,
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.dimensionActions,
+.quickActions {
+  margin-top: 0.5rem;
+}
+
+.entry .input {
+  flex: 1 1 6rem;
+  margin-top: 0;
+}
+
+.entry {
+  margin-top: 0.25rem;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--text-secondary);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--accent-ink);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.button,
+.secondary {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--accent-ink);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.button {
+  background: var(--accent-ink);
+  color: var(--surface-elevated);
+}
+
+.secondary {
+  color: var(--accent-ink);
+}
+
+.button:hover,
+.secondary:hover {
+  text-decoration: underline;
+}
+
+.button:disabled,
+.secondary:disabled,
+.secondary[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+  text-decoration: none;
+}
+
+.quickActions[hidden] {
+  display: none;
+}
+
+.playbackControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.65rem;
+}
+
+.playbackControls .secondary,
+.speed {
+  min-height: 2rem;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.speed {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.flow {
+  margin-top: 0.55rem;
+  padding: 0.4rem 0.5rem;
+  border-inline-start: 2px solid var(--accent-ink);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.flowPath {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.35rem;
+}
+
+.flowNode {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.flowArrow {
+  color: var(--accent-ink);
+}
+
+.flowNote {
+  margin-top: 0.3rem;
+  color: var(--text-secondary);
+}
+
+.batchProgress {
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flowArrow {
+    animation: pass-word 220ms ease-out;
+  }
+}
+
+@keyframes pass-word {
+  from {
+    opacity: 0.35;
+    transform: translateX(-0.25rem);
+  }
+}
+
+.error,
+.notice {
+  color: var(--accent-ink);
+  font-size: 0.875rem;
+}
+
+.error:not(:empty) {
+  margin-top: 0.4rem;
+}
+
+.notice {
+  flex: 1 1 5rem;
+}
+
+.measure {
+  min-width: 0;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.measure dt {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.measure dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stream {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.stream li {
+  max-width: 100%;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  overflow-wrap: anywhere;
+}
+
+.inspector {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.contributors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+}
+
+.contributors li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--border);
+}
+
+.contributors bdi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contributors strong {
+  flex: none;
+}
+
+.compactButton,
+.runButton {
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--accent-ink);
+  color: var(--accent-ink);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.compactButton[aria-disabled="true"],
+.runButton:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.runRegion {
+  margin-top: 0.6rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.runTable {
+  width: 100%;
+  text-align: start;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.runTable th,
+.runTable td {
+  padding: 0.45rem clamp(0.35rem, 1vw, 0.75rem);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+}
+
+.runTable thead th {
+  background: var(--surface);
+}
+
+.runTable tr:last-child td,
+.runTable tbody tr:last-child th {
+  border-block-end: 0;
+}
+
+.runButton {
+  min-width: max-content;
+}
+
+.runButton:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+@media (max-width: 32rem) {
+  .runTable {
+    font-size: 0.8125rem;
+  }
+
+  .runTable th,
+  .runTable td {
+    padding-inline: 0.25rem;
+  }
+}

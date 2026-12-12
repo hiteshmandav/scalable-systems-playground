@@ -19,8 +19,9 @@ export const experiments: Experiment[] = [
   {
     id: "count-min-sketch",
     number: "01",
-    status: "in-development",
+    status: "available",
     featured: true,
+    href: "/experiments/count-min-sketch",
     ...l10n.experiments.countMinSketch,
   },
   {

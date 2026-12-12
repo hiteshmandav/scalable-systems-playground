@@ -1,0 +1,177 @@
+.section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  scroll-margin-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.prose h3,
+.prose h4,
+.limits dt {
+  font-weight: 700;
+}
+
+.prose h3 {
+  margin-top: 1.35rem;
+  font-size: 1.125rem;
+}
+
+.prose p,
+.example p,
+.limits dd {
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.steps,
+.limits {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 43rem) {
+  .steps,
+  .limits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.steps > section,
+.limits > div {
+  min-width: 0;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.steps h3 {
+  margin-top: 0;
+}
+
+.tableFrame {
+  margin-top: 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.tableFrame table {
+  width: 100%;
+  text-align: start;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableFrame th,
+.tableFrame td {
+  padding: 0.45rem clamp(0.25rem, 1vw, 0.75rem);
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.tableFrame thead {
+  background: var(--surface);
+}
+
+.tableFrame tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.example {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border-inline-start: 2px solid var(--accent-ink);
+  background: var(--surface-elevated);
+}
+
+.example .tableFrame {
+  margin-bottom: 0.75rem;
+}
+
+.prose .formula {
+  max-width: fit-content;
+  margin-block: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.diagram {
+  margin-top: 1rem;
+  padding: clamp(0.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--diagram-border);
+  background: var(--diagram-surface);
+  color: var(--diagram-ink);
+}
+
+.diagram p,
+.node > span:not(.arrow) {
+  color: var(--diagram-muted);
+}
+
+.node > span:not(.arrow) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.pipeline {
+  display: grid;
+  align-items: center;
+  gap: 1.65rem;
+  max-width: 48rem;
+  margin-block: 1rem;
+}
+
+.workers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem;
+  border: 1px solid var(--diagram-border);
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  position: absolute;
+  inset-block-start: -1.6rem;
+  inset-inline-start: calc(50% - 0.5rem);
+  rotate: 90deg;
+}
+
+@media (min-width: 52rem) {
+  .pipeline {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .workers {
+    grid-template-columns: 1fr;
+  }
+
+  .arrow {
+    inset-block-start: calc(50% - 0.8rem);
+    inset-inline-start: -1.4rem;
+    rotate: 0deg;
+  }
+}
+
+.takeaways {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 74ch;
+  margin-top: 0.7rem;
+  padding-inline-start: 1.35rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  list-style-type: disc;
+}
